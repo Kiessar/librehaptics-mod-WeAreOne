@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-WeAreOne",
+  "name": "We Are One",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for We Are One (Steam appid 1669500, Unity IL2CPP). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 7 hooks, 7 LHFX rules, 7 effect tags: Pistol fire, Pistol reload, Player clone death, Enemy killed, Bullet reflected, Sap bullet burst, Fall damage alert",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 1669500,
+      "steamFolderName": "Help Yourself",
+      "executableNames": [
+        "We Are One.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/Help Yourself"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-WeAreOne/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 6 (IL2CPP) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 7 hooks, 7 LHFX rules. Requires BepInEx 6.0.0-be.788 in the game folder with BepInEx/interop generated (offline interop build); the zip carries only WeAreOneEventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.weareone.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "WeAreOneEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "WeAreOneEventTap-0.1.0-beta.zip",
+            "assetPattern": "WeAreOneEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-WeAreOne/releases/download/v0.1.0-beta/WeAreOneEventTap-0.1.0-beta.zip",
+            "sha256": "ea903287fb74a64833e294e5b05a2235bf0b998dd826cbb6a346b6b1019ecc1d",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "WeAreOneEventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/WeAreOneEventTap"
+        ]
+      }
+    }
+  }
+}

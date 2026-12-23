@@ -1,0 +1,76 @@
+{
+ "out_dir": ".",
+ "name": "WeAreOneEventTap",
+ "guid": "dev.chris.eventforge.weareone",
+ "variant": "LhNative",
+ "game": "we_are_one",
+ "unity": "il2cpp",
+ "active_game": "pc-WeAreOne",
+ "managed_dir": "",
+ "events": [
+  {
+   "index": 0,
+   "id": "FlatHeads.PlayerClone.Die",
+   "category": "death",
+   "score": 0.8,
+   "tier": ""
+  },
+  {
+   "index": 1,
+   "id": "FlatHeads.SapBullet.Explode",
+   "category": "impact",
+   "score": 0.8,
+   "tier": ""
+  },
+  {
+   "index": 2,
+   "id": "FPSWalkerEnhanced.FallingDamageAlert",
+   "category": "damage",
+   "score": 0.74,
+   "tier": ""
+  },
+  {
+   "index": 3,
+   "id": "FlatHeads.Bullet.ReflectBullet",
+   "category": "combat",
+   "score": 0.72,
+   "tier": ""
+  },
+  {
+   "index": 4,
+   "id": "FlatHeads.Enemy.Die",
+   "category": "death",
+   "score": 0.69,
+   "tier": ""
+  },
+  {
+   "index": 5,
+   "id": "FlatHeads.PistolBase.ReloadHaptics",
+   "category": "combat",
+   "score": 0.59,
+   "tier": ""
+  },
+  {
+   "index": 6,
+   "id": "FlatHeads.PistolBase.ShootHaptics",
+   "category": "combat",
+   "score": 0.59,
+   "tier": ""
+  }
+ ],
+ "player": null,
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build WeAreOneEventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/WeAreOneEventTap.dll"
+}
